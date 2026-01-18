@@ -4,25 +4,23 @@
 # SPDX-License-Identifier: BSD-3-Clause
 import os
 
-from omni.isaac.lab.utils import configclass
+from isaaclab.utils import configclass
 
-import omni.isaac.lab.sim as sim_utils
-from omni.isaac.lab.actuators import ImplicitActuatorCfg
-from omni.isaac.lab.assets.articulation import ArticulationCfg
+import isaaclab.sim as sim_utils
+from isaaclab.actuators import ImplicitActuatorCfg
+from isaaclab.assets.articulation import ArticulationCfg
 from bdx_walk.tasks.locomotion.velocity.velocity_env_cfg import LocomotionVelocityRoughEnvCfg, RewardsCfg
 
-from omni.isaac.lab.managers import RewardTermCfg as RewTerm
-from omni.isaac.lab.managers import SceneEntityCfg
-from omni.isaac.lab.managers import TerminationTermCfg as DoneTerm
+from isaaclab.managers import RewardTermCfg as RewTerm
+from isaaclab.managers import SceneEntityCfg
+from isaaclab.managers import TerminationTermCfg as DoneTerm
 
 from bdx_walk.tasks.locomotion.velocity import mdp
 
 BDX_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
         # TODO improve that
-        usd_path=os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            "../../../../../../../../data/robot/go_bdx/go_bdx/go_bdx.usd"),
+        usd_path=os.path.abspath(os.path.expanduser("~/bdx_walk_rl/data/robot/go_bdx/go_bdx/go_bdx.usd")),
         activate_contact_sensors=True,
         rigid_props=sim_utils.RigidBodyPropertiesCfg(
             disable_gravity=False,
